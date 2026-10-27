@@ -1,11 +1,16 @@
 ﻿import express from "express";
 import { errorHandler } from "./middlewares/errorHandler.middleware.js";
 import {ApiError} from "./utils/ApiError.js";
+import doctorRoutes  from "./routes/doctors.routes.js";
+
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
 
 app.use(express.json());
+
+
+app.use("/api/v1/doctors",doctorRoutes)
 
 app.get("/api/health", (_req, res) => {
   res.status(200).json({

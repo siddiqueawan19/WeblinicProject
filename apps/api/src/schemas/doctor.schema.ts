@@ -9,4 +9,11 @@ export const doctorQuerySchema = z.object(
     }
 )
 
+
+export const doctorParamsSchema = z.object(
+    {
+        doctorId : z.string().trim().min(1).max(100)
+    }
+)
+
 export type DoctorQuery = z.infer<typeof doctorQuerySchema>;
