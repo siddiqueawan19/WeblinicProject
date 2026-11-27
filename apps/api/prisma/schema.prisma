@@ -1,9 +1,21 @@
-
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+model Doctor {
+  id              String   @id @default(cuid())
+  firstName       String   @db.VarChar(80)
+  lastName        String   @db.VarChar(80)
+  specialty       String   @db.VarChar(100)
+  bio             String?
+  yearsExperience Int      @default(0)
+  consultationFee Int
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }

@@ -1,18 +1,14 @@
+import { prisma } from "../lib/prisma.js";
 import { ApiError } from "../utils/ApiError.js";
 
-const demoDoctors = {
-  doctor_123: {
-    id: "doctor_123",
-    name: "Dr. Ahmed",
-    specialty: "Cardiology",
-  },
-};
-
 export async function getDoctorById(doctorId: string) {
-  const doctor =
-    demoDoctors[doctorId as keyof typeof demoDoctors];
+  const doctor = await prisma.doctor.findUnique({
+    where: {
+      id: doctorId,
+    },
+  });
 
-  if (!doctor) {
+  if (!doctor || !doctor.isActive) {
     throw new ApiError(404, "Doctor not found");
   }
 

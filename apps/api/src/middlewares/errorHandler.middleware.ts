@@ -9,7 +9,7 @@ export const errorHandler : ErrorRequestHandler=(err,_req,res,_next)=>{
 
     if (!isApiError) {
         console.error("Unexpected API Error");
-
+        console.error("API Error:", err);
     }
 
     res.status(statusCode).json({
