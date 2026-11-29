@@ -16,7 +16,7 @@ import { sendApiResponse } from "../utils/sendApiResponse.js"
     return sendApiResponse(
         res,
         200,
-        "Doctor retrived successfully",
+        "Doctor retrieved successfully",
         doctor,
     )
    }
