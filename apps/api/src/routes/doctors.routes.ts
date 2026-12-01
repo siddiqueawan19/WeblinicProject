@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { validateRequest } from "../middlewares/validateRequest.js";
 import { doctorParamsSchema, doctorQuerySchema } from "../schemas/doctor.schema.js";
-import { getDoctorByIdController } from "../controllers/doctors.controller.js";
+import { getDoctorByIdController , getDoctorsController} from "../controllers/doctors.controller.js";
 
 
 
@@ -22,6 +22,7 @@ import { getDoctorByIdController } from "../controllers/doctors.controller.js";
 )
 
     router.get("/:doctorId",validateRequest({params : doctorParamsSchema}), getDoctorByIdController, )
+    router.get("/", validateRequest({query:doctorQuerySchema}),getDoctorsController,)
 
 
 export default router
