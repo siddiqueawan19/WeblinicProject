@@ -2,12 +2,13 @@
    "name": "@weblinic/api",
    "version": "1.0.0",
    "description": "",
-   "private": "true",
+   "private": true,
    "scripts": {
-      "dev": "tsx watch src/server.ts",
-      "typecheck": "tsc --noEmit",
-      "build": "tsc"
-   },
+  "dev": "tsx watch src/server.ts",
+  "typecheck": "tsc --noEmit",
+  "build": "tsc",
+  "test:api": "node --test tests/doctors.test.mjs"
+},
    "keywords": [],
    "author": "",
    "license": "ISC",
